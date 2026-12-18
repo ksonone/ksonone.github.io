@@ -466,69 +466,202 @@ button.secondary:hover {
 }
 
 /* ================= PRINT ================= */
-
 @media print {
-
     @page {
-        size: A4;
-        margin: 15mm;
+        size: A4 portrait;
+        margin: 12mm 13mm;
     }
 
-    /* Hide everything by default */
-    body * {
-        visibility: hidden !important;
-    }
-
-    /* Show only the report and its contents */
-    #printReport,
-    #printReport * {
-        visibility: visible !important;
-    }
-
-    /* Position report independently of webpage layout */
-    #printReport {
-        display: block !important;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: #ffffff !important;
-        color: #111827 !important;
+    html, body {
         margin: 0 !important;
         padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
     }
 
-    /* Remove fixed webpage elements */
-    .header,
-    .footer,
-    button,
-    .no-print {
+    /*
+      Critical fix:
+      Remove the calculator's normal-flow elements from print layout.
+      visibility:hidden alone hides painting, not their page height.
+    */
+    body > *:not(#printReport) {
         display: none !important;
     }
 
-    /* Report styling */
-    .report-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        border: 1px solid #d1d5db;
-        border-radius: 8px;
-        padding: 14px;
-        margin-bottom: 14px;
+    #printReport {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #243447 !important;
+        background: #fff !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 9pt !important;
+        line-height: 1.35 !important;
+        overflow: visible !important;
     }
 
-    .report-title {
-        color: #111827 !important;
+    #printReport .report-page {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
     }
 
-    .report-metric {
-        background: #f3f4f6 !important;
-        color: #111827 !important;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
+    #printReport .report-page:first-child {
+        break-after: page !important;
+        page-break-after: always !important;
     }
 
-    .report-table td {
-        border-bottom: 1px solid #e5e7eb;
+    #printReport .report-page:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
+
+    #printReport .report-header {
+        text-align: center !important;
+        border-bottom: 2px solid #1e4976 !important;
+        padding: 0 0 9px !important;
+        margin: 0 0 12px !important;
+    }
+
+    #printReport .report-title {
+        color: #173b63 !important;
+        font-size: 19pt !important;
+        line-height: 1.2 !important;
+        font-weight: 700 !important;
+        margin: 0 0 3px !important;
+    }
+
+    #printReport .report-subtitle {
+        color: #5b6b7d !important;
+        font-size: 9pt !important;
+    }
+
+    #printReport .report-card {
+        border: 1px solid #d7e0ea !important;
+        border-radius: 6px !important;
+        padding: 10px 11px !important;
+        margin: 0 0 10px !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #printReport .report-section-title {
+        color: #fff !important;
+        background: #244f78 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.25 !important;
+        font-weight: 700 !important;
+        padding: 6px 9px !important;
+        margin: -10px -11px 8px !important;
+        border-radius: 5px 5px 0 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    #printReport .report-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+    }
+
+    #printReport .report-metric {
+        background: #eef5fb !important;
+        border: 1px solid #d6e6f4 !important;
+        border-left: 3px solid #3979ad !important;
+        border-radius: 5px !important;
+        padding: 8px 9px !important;
+        color: #173b63 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    #printReport .report-metric.runtime {
+        background: #edf7f2 !important;
+        border-color: #cfe8d9 !important;
+        border-left-color: #27845b !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    #printReport .report-label {
+        display: block !important;
+        color: #52677b !important;
+        font-size: 8pt !important;
+        margin-bottom: 3px !important;
+    }
+
+    #printReport .report-value {
+        color: #174f7b !important;
+        font-size: 14pt !important;
+        line-height: 1.2 !important;
+        font-weight: 700 !important;
+    }
+
+    #printReport .report-metric.runtime .report-value {
+        color: #176b49 !important;
+    }
+
+    #printReport .report-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 9pt !important;
+    }
+
+    #printReport .report-table td {
+        padding: 5px 7px !important;
+        border-bottom: 1px solid #e6ebf0 !important;
+        color: #35485b !important;
+        vertical-align: top !important;
+    }
+
+    #printReport .report-table tr:nth-child(even) {
+        background: #f5f8fb !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    #printReport .report-table td:last-child {
+        text-align: right !important;
+        color: #203e5a !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+    }
+
+    #printReport .report-note {
+        background: #f0f6f7 !important;
+        border-left: 3px solid #32958b !important;
+        border-radius: 3px !important;
+        padding: 9px 10px !important;
+        margin-top: 8px !important;
+        color: #52636e !important;
+        font-size: 8pt !important;
+        line-height: 1.4 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #printReport .report-page-footer {
+        margin-top: 10px !important;
+        padding-top: 6px !important;
+        border-top: 1px solid #dbe3eb !important;
+        color: #718096 !important;
+        font-size: 7.5pt !important;
+        text-align: center !important;
     }
 }
 </style>
@@ -1161,7 +1294,7 @@ $("resetButton").addEventListener("click", () => {
         runHours: 10,
         events: 10,
         wakeDuration: 5,
-        sleepHours: 23.17,
+        sleepHours: 9.167,
 
         activeCurrent: 15,
         sleepCurrent: 0.008,
@@ -1186,58 +1319,45 @@ $("resetButton").addEventListener("click", () => {
 
 
 function printBatteryReport() {
-
-    // Refresh calculations before generating report
     calculate();
 
-    const $ = id => document.getElementById(id);
+    if ($("warning").classList.contains("show")) {
+        return;
+    }
 
-    const set = (reportId, value) => {
-        $(reportId).textContent = value;
-    };
+    const set = (id, text) => { $(id).textContent = text; };
+    const num = id => Number($(id).value) || 0;
+    const fmt = (n, d = 2) => Number(n).toFixed(d);
 
-    const num = id => parseFloat($(id).value) || 0;
-
-    const fmt = (value, decimals = 2) =>
-        Number(value).toFixed(decimals);
-
-    const events = num("events");
+    const capacity = num("capacity");
+    const efficiency = num("efficiency");
     const runHours = num("runHours");
+    const events = num("events");
     const wakeDuration = num("wakeDuration");
     const wakeHours = events * wakeDuration / 60;
-    const sleepHours = runHours - wakeHours;
-    const offHours = 24 - runHours;
+    const sleepHours = Math.max(0, runHours - wakeHours);
+    const offHours = Math.max(0, 24 - runHours);
 
     const activeCurrent = num("activeCurrent");
     const sleepCurrent = num("sleepCurrent");
     const ledCurrent = num("ledCurrent");
+    const blinkInterval = num("blinkInterval");
     const dutyCycle = num("dutyCycle");
-    const efficiency = num("efficiency");
 
-    const wakeCurrent =
-        activeCurrent + ledCurrent * dutyCycle / 100;
-
-    const wakeConsumption =
-        wakeCurrent * wakeHours;
-
-    const sleepConsumption =
-        sleepCurrent * sleepHours;
-
-    const dailyConsumption =
-        (wakeConsumption + sleepConsumption) /
-        (efficiency / 100);
-
-    const averageCurrent = dailyConsumption / 24;
-
-    const capacity = num("capacity");
-    const runtimeDays = dailyConsumption > 0
-        ? capacity / dailyConsumption
-        : 0;
+    const wakeCurrent = activeCurrent + ledCurrent * dutyCycle / 100;
+    const wakeLoad = wakeCurrent * wakeHours;
+    const sleepLoad = sleepCurrent * sleepHours;
+    const loadConsumption = wakeLoad + sleepLoad;
+    const dailyBattery = loadConsumption / (efficiency / 100);
+    const conversionLoss = dailyBattery - loadConsumption;
+    const averageCurrent = dailyBattery / 24;
+    const runtimeDays = dailyBattery > 0 ? capacity / dailyBattery : Infinity;
+    const runtimeMonths = runtimeDays / 30.4375;
+    const runtimeHours = runtimeDays * 24;
 
     set("reportDate", "Generated: " + new Date().toLocaleString());
-
-    set("rRuntime", fmt(runtimeDays, 2) + " days");
-    set("rDaily", fmt(dailyConsumption, 2) + " mAh/day");
+    set("rRuntime", Number.isFinite(runtimeDays) ? fmt(runtimeDays, 2) + " days" : "Unlimited");
+    set("rDaily", fmt(dailyBattery, 2) + " mAh/day");
     set("rAverage", fmt(averageCurrent, 3) + " mA");
     set("rWake", fmt(wakeCurrent, 3) + " mA");
 
@@ -1252,22 +1372,17 @@ function printBatteryReport() {
     set("rOffHours", fmt(offHours, 3) + " hours/day");
 
     set("rActiveCurrent", fmt(activeCurrent, 3) + " mA");
-    set("rSleepCurrent",
-        fmt(sleepCurrent, 3) + " mA (" +
-        fmt(sleepCurrent * 1000, 1) + " µA)");
-
+    set("rSleepCurrent", fmt(sleepCurrent, 3) + " mA (" + fmt(sleepCurrent * 1000, 1) + " µA)");
     set("rLedCurrent", fmt(ledCurrent, 3) + " mA");
-    set("rBlink", fmt(num("blinkInterval"), 0) + " ms");
+    set("rBlink", fmt(blinkInterval, 0) + " ms");
     set("rDuty", fmt(dutyCycle, 1) + "%");
 
-    set("rWakeConsumption",
-        fmt(wakeConsumption, 2) + " mAh");
-
-    set("rSleepConsumption",
-        fmt(sleepConsumption, 2) + " mAh");
-
-    set("rTotalConsumption",
-        fmt(dailyConsumption, 2) + " mAh/day");
+    set("rWakeConsumption", fmt(wakeLoad, 2) + " mAh/day");
+    set("rSleepConsumption", fmt(sleepLoad, 2) + " mAh/day");
+    set("rConversionLoss", fmt(conversionLoss, 2) + " mAh/day");
+    set("rTotalConsumption", fmt(dailyBattery, 2) + " mAh/day");
+    set("rRuntimeMonths", Number.isFinite(runtimeMonths) ? fmt(runtimeMonths, 2) + " months" : "—");
+    set("rRuntimeHours", Number.isFinite(runtimeHours) ? fmt(runtimeHours, 1) + " hours" : "—");
 
     window.print();
 }
@@ -1284,92 +1399,105 @@ calculate();
 
 <div id="printReport" style="display:none">
 
-    <div style="text-align:center; margin-bottom:24px">
-        <div class="report-title">Battery Runtime Estimation</div>
-        <div class="report-subtitle">
-            Battery Life Analysis & Power Consumption Report
-        </div>
-        <div class="report-subtitle" id="reportDate"></div>
-    </div>
+    <section class="report-page">
+        <header class="report-header">
+            <div class="report-title">Battery Runtime Estimation</div>
+            <div class="report-subtitle">Battery Life Analysis &amp; Power Consumption Report</div>
+            <div class="report-subtitle" id="reportDate"></div>
+        </header>
 
-    <div class="report-card">
-        <div class="report-section-title">Estimated Battery Performance</div>
-
-        <div class="report-grid">
-            <div class="report-metric">
-                <div class="report-label">Estimated Runtime</div>
-                <div class="report-value" id="rRuntime">-</div>
-            </div>
-
-            <div class="report-metric">
-                <div class="report-label">Daily Consumption</div>
-                <div class="report-value" id="rDaily">-</div>
-            </div>
-
-            <div class="report-metric">
-                <div class="report-label">Average Current (24h)</div>
-                <div class="report-value" id="rAverage">-</div>
-            </div>
-
-            <div class="report-metric">
-                <div class="report-label">Wake-up Current</div>
-                <div class="report-value" id="rWake">-</div>
+        <div class="report-card">
+            <div class="report-section-title">01 &nbsp; Estimated Battery Performance</div>
+            <div class="report-grid">
+                <div class="report-metric runtime">
+                    <span class="report-label">Estimated Battery Runtime</span>
+                    <div class="report-value" id="rRuntime">—</div>
+                </div>
+                <div class="report-metric">
+                    <span class="report-label">Daily Battery Consumption</span>
+                    <div class="report-value" id="rDaily">—</div>
+                </div>
+                <div class="report-metric">
+                    <span class="report-label">Average Current (24-hour)</span>
+                    <div class="report-value" id="rAverage">—</div>
+                </div>
+                <div class="report-metric">
+                    <span class="report-label">Average Wake-up Current</span>
+                    <div class="report-value" id="rWake">—</div>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="report-card">
-        <div class="report-section-title">Battery Configuration</div>
-        <table class="report-table">
-            <tr><td>Battery Capacity</td><td id="rCapacity">-</td></tr>
-            <tr><td>DC-DC Efficiency</td><td id="rEfficiency">-</td></tr>
-        </table>
-    </div>
+        <div class="report-card">
+            <div class="report-section-title">02 &nbsp; Battery Configuration</div>
+            <table class="report-table">
+                <tr><td>Rated battery capacity</td><td id="rCapacity">—</td></tr>
+                <tr><td>DC-DC conversion efficiency</td><td id="rEfficiency">—</td></tr>
+            </table>
+        </div>
 
-    <div class="report-card">
-        <div class="report-section-title">Operating Schedule</div>
-        <table class="report-table">
-            <tr><td>Operating Window</td><td id="rRunHours">-</td></tr>
-            <tr><td>Events per Day</td><td id="rEvents">-</td></tr>
-            <tr><td>Wake Duration per Event</td><td id="rWakeDuration">-</td></tr>
-            <tr><td>Total Wake Duration</td><td id="rWakeHours">-</td></tr>
-            <tr><td>Total Sleep Duration</td><td id="rSleepHours">-</td></tr>
-            <tr><td>Powered-Off Duration</td><td id="rOffHours">-</td></tr>
-        </table>
-    </div>
+        <div class="report-card">
+            <div class="report-section-title">03 &nbsp; Daily Operating Schedule</div>
+            <table class="report-table">
+                <tr><td>System operating window</td><td id="rRunHours">—</td></tr>
+                <tr><td>Events per day</td><td id="rEvents">—</td></tr>
+                <tr><td>Wake-up duration per event</td><td id="rWakeDuration">—</td></tr>
+                <tr><td>Total wake-up duration</td><td id="rWakeHours">—</td></tr>
+                <tr><td>Total sleep duration within operating window</td><td id="rSleepHours">—</td></tr>
+                <tr><td>Powered-off duration</td><td id="rOffHours">—</td></tr>
+            </table>
+        </div>
 
-    <div class="report-card">
-        <div class="report-section-title">Current Consumption Profile</div>
-        <table class="report-table">
-            <tr><td>Active Current (LED OFF)</td><td id="rActiveCurrent">-</td></tr>
-            <tr><td>Sleep Current</td><td id="rSleepCurrent">-</td></tr>
-            <tr><td>LED ON Current</td><td id="rLedCurrent">-</td></tr>
-            <tr><td>LED Blink Interval</td><td id="rBlink">-</td></tr>
-            <tr><td>LED Duty Cycle</td><td id="rDuty">-</td></tr>
-        </table>
-    </div>
+        <div class="report-page-footer">Battery Runtime Calculator &nbsp; | &nbsp; Kapil Sonone &nbsp; | &nbsp; Engineering Estimate</div>
+    </section>
 
-    <div class="report-card">
-        <div class="report-section-title">Daily Consumption Breakdown</div>
-        <table class="report-table">
-            <tr><td>Wake-up Consumption</td><td id="rWakeConsumption">-</td></tr>
-            <tr><td>Sleep Consumption</td><td id="rSleepConsumption">-</td></tr>
-            <tr><td>Total Battery Consumption</td><td id="rTotalConsumption">-</td></tr>
-        </table>
-    </div>
+    <section class="report-page">
+        <header class="report-header">
+            <div class="report-title" style="font-size:16pt">Power Consumption Details</div>
+            <div class="report-subtitle">Configuration, daily consumption and calculation assumptions</div>
+        </header>
 
-    <div class="report-note">
-        This report provides an approximate battery runtime based on the
-        configured current consumption, operating schedule and DC-DC
-        conversion efficiency. Actual runtime may vary due to battery
-        characteristics, temperature, ageing, regulator quiescent current
-        and variations in system load.
+        <div class="report-card">
+            <div class="report-section-title">04 &nbsp; Current Consumption Profile</div>
+            <table class="report-table">
+                <tr><td>Base active current (LED OFF)</td><td id="rActiveCurrent">—</td></tr>
+                <tr><td>Sleep current</td><td id="rSleepCurrent">—</td></tr>
+                <tr><td>LED ON current</td><td id="rLedCurrent">—</td></tr>
+                <tr><td>LED blink interval (complete cycle)</td><td id="rBlink">—</td></tr>
+                <tr><td>LED duty cycle</td><td id="rDuty">—</td></tr>
+            </table>
+        </div>
 
-        <br><br>
-        Powered-off duration is assumed to consume zero current.
-        Results are estimates and should be validated through actual
-        battery discharge testing.
-    </div>
+        <div class="report-card">
+            <div class="report-section-title">05 &nbsp; Daily Battery Consumption Breakdown</div>
+            <table class="report-table">
+                <tr><td>Wake-up consumption</td><td id="rWakeConsumption">—</td></tr>
+                <tr><td>Sleep consumption</td><td id="rSleepConsumption">—</td></tr>
+                <tr><td>DC-DC conversion loss allowance</td><td id="rConversionLoss">—</td></tr>
+                <tr><td><strong>Total battery consumption per day</strong></td><td id="rTotalConsumption">—</td></tr>
+                <tr><td>Estimated runtime in months (30.4375 days/month)</td><td id="rRuntimeMonths">—</td></tr>
+                <tr><td>Estimated runtime in hours</td><td id="rRuntimeHours">—</td></tr>
+            </table>
+        </div>
+
+        <div class="report-card">
+            <div class="report-section-title">06 &nbsp; Calculation Basis &amp; Assumptions</div>
+            <table class="report-table">
+                <tr><td>Wake-up current</td><td>Base active current + (LED current × duty cycle)</td></tr>
+                <tr><td>Wake-up duration/day</td><td>Events × wake-up duration per event</td></tr>
+                <tr><td>Daily load consumption</td><td>(Wake current × wake hours) + (sleep current × sleep hours)</td></tr>
+                <tr><td>Battery-side consumption</td><td>Daily load consumption ÷ conversion efficiency</td></tr>
+                <tr><td>Runtime</td><td>Rated battery capacity ÷ daily battery consumption</td></tr>
+            </table>
+            <div class="report-note">
+                <strong>Engineering assumptions:</strong> The configured event count and wake-up duration are assumed to occur within the operating window. The remaining operating-window time is spent in sleep mode. Time outside the operating window is assumed to be fully powered off and to consume zero current. LED current is additional to base active current and is averaged using the configured duty cycle. Conversion efficiency is applied to the calculated load consumption.
+                <br><br>
+                <strong>Estimation note:</strong> This is an approximate runtime calculation, not a guaranteed service-life figure. Actual runtime depends on battery discharge characteristics, usable capacity, temperature, ageing, regulator quiescent current, transient loads and real operating conditions. Validate the estimate with measurements on the final hardware.
+            </div>
+        </div>
+
+        <div class="report-page-footer">Battery Runtime Calculator &nbsp; | &nbsp; Kapil Sonone &nbsp; | &nbsp; End of Report</div>
+    </section>
 
 </div>
 
