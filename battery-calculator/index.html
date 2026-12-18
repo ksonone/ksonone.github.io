@@ -564,11 +564,13 @@ button.secondary:hover {
 <div class="hint">Duration for which the MCU remains awake per event.</div>
 </div>
 
+
 <div class="field">
-<label for="sleepHours">Total Sleep Duration (hours/day)</label>
-<input type="number" id="sleepHours" value="23.17" min="0" max="24" step="any">
-<div class="hint">Configure the total time spent in sleep mode.</div>
+<label>Total Sleep Duration (hours/day)</label>
+<input type="text" id="sleepHours" value="9.167" readonly>
+<div class="hint">Automatically calculated from operating hours, event count and wake-up duration.</div>
 </div>
+
 
 </div>
 
@@ -876,7 +878,13 @@ function calculate() {
     const runHours = value("runHours");
     const events = value("events");
     const wakeDuration = value("wakeDuration");
-    const sleepHours = value("sleepHours");
+
+    // Automatically calculate sleep duration
+    const wakeHours = events * wakeDuration / 60;
+    const sleepHours = Math.max(0, runHours - wakeHours);
+
+    // Update displayed sleep duration
+    $("sleepHours").value = sleepHours.toFixed(3);
 
     const activeCurrent = value("activeCurrent");
     const sleepCurrent = value("sleepCurrent");
@@ -933,7 +941,7 @@ function calculate() {
 
     // Wake-up time
 
-    const wakeHours = events * wakeDuration / 60;
+    // const wakeHours = events * wakeDuration / 60;
 
     if (wakeHours > runHours + 0.000001) {
         showWarning("Total wake-up time exceeds the operating window. Reduce events or wake-up duration.");
@@ -947,7 +955,7 @@ function calculate() {
         return;
     }
 
-    const offHours = Math.max(0, 24 - wakeHours - sleepHours);
+    const offHours = Math.max(0, 24 - runHours);
 
     $("wakeTimeDisplay").textContent =
         format(wakeHours, 3) + " hours";
