@@ -777,7 +777,7 @@ button.secondary:hover {
 
 <div class="button-row">
 <button class="secondary" id="resetButton">Reset Defaults</button>
-<button id="printButton">Print Results</button>
+<button onclick="printBatteryReport()">Print Results</button>
 </div>
 
 </section>
@@ -831,7 +831,7 @@ the base active current.
 <!-- FIXED FOOTER -->
 
 <footer class="footer">
-Battery Runtime Calculator · Standalone HTML + JavaScript
+Battery Runtime Calculator · Kapil S
 </footer>
 
 
@@ -1080,6 +1080,99 @@ function calculate() {
 
 
 // ==========================================
+// Print Report Function
+// ==========================================
+
+
+function printBatteryReport() {
+
+    // Refresh calculations before generating report
+    calculate();
+
+    const $ = id => document.getElementById(id);
+
+    const set = (reportId, value) => {
+        $(reportId).textContent = value;
+    };
+
+    const num = id => parseFloat($(id).value) || 0;
+
+    const fmt = (value, decimals = 2) =>
+        Number(value).toFixed(decimals);
+
+    const events = num("events");
+    const runHours = num("runHours");
+    const wakeDuration = num("wakeDuration");
+    const wakeHours = events * wakeDuration / 60;
+    const sleepHours = runHours - wakeHours;
+    const offHours = 24 - runHours;
+
+    const activeCurrent = num("activeCurrent");
+    const sleepCurrent = num("sleepCurrent");
+    const ledCurrent = num("ledCurrent");
+    const dutyCycle = num("dutyCycle");
+    const efficiency = num("efficiency");
+
+    const wakeCurrent =
+        activeCurrent + ledCurrent * dutyCycle / 100;
+
+    const wakeConsumption =
+        wakeCurrent * wakeHours;
+
+    const sleepConsumption =
+        sleepCurrent * sleepHours;
+
+    const dailyConsumption =
+        (wakeConsumption + sleepConsumption) /
+        (efficiency / 100);
+
+    const averageCurrent = dailyConsumption / 24;
+
+    const capacity = num("capacity");
+    const runtimeDays = dailyConsumption > 0
+        ? capacity / dailyConsumption
+        : 0;
+
+    set("reportDate", "Generated: " + new Date().toLocaleString());
+
+    set("rRuntime", fmt(runtimeDays, 2) + " days");
+    set("rDaily", fmt(dailyConsumption, 2) + " mAh/day");
+    set("rAverage", fmt(averageCurrent, 3) + " mA");
+    set("rWake", fmt(wakeCurrent, 3) + " mA");
+
+    set("rCapacity", fmt(capacity, 0) + " mAh");
+    set("rEfficiency", fmt(efficiency, 1) + "%");
+
+    set("rRunHours", fmt(runHours, 2) + " hours/day");
+    set("rEvents", events + " events/day");
+    set("rWakeDuration", fmt(wakeDuration, 2) + " minutes/event");
+    set("rWakeHours", fmt(wakeHours, 3) + " hours/day");
+    set("rSleepHours", fmt(sleepHours, 3) + " hours/day");
+    set("rOffHours", fmt(offHours, 3) + " hours/day");
+
+    set("rActiveCurrent", fmt(activeCurrent, 3) + " mA");
+    set("rSleepCurrent",
+        fmt(sleepCurrent, 3) + " mA (" +
+        fmt(sleepCurrent * 1000, 1) + " µA)");
+
+    set("rLedCurrent", fmt(ledCurrent, 3) + " mA");
+    set("rBlink", fmt(num("blinkInterval"), 0) + " ms");
+    set("rDuty", fmt(dutyCycle, 1) + "%");
+
+    set("rWakeConsumption",
+        fmt(wakeConsumption, 2) + " mAh");
+
+    set("rSleepConsumption",
+        fmt(sleepConsumption, 2) + " mAh");
+
+    set("rTotalConsumption",
+        fmt(dailyConsumption, 2) + " mAh/day");
+
+    window.print();
+}
+
+
+// ==========================================
 // WARNING DISPLAY
 // ==========================================
 
@@ -1162,6 +1255,97 @@ $("printButton").addEventListener("click", () => {
 calculate();
 
 </script>
+
+<div id="printReport" style="display:none">
+
+    <div style="text-align:center; margin-bottom:24px">
+        <div class="report-title">Battery Runtime Estimation</div>
+        <div class="report-subtitle">
+            Battery Life Analysis & Power Consumption Report
+        </div>
+        <div class="report-subtitle" id="reportDate"></div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-section-title">Estimated Battery Performance</div>
+
+        <div class="report-grid">
+            <div class="report-metric">
+                <div class="report-label">Estimated Runtime</div>
+                <div class="report-value" id="rRuntime">-</div>
+            </div>
+
+            <div class="report-metric">
+                <div class="report-label">Daily Consumption</div>
+                <div class="report-value" id="rDaily">-</div>
+            </div>
+
+            <div class="report-metric">
+                <div class="report-label">Average Current (24h)</div>
+                <div class="report-value" id="rAverage">-</div>
+            </div>
+
+            <div class="report-metric">
+                <div class="report-label">Wake-up Current</div>
+                <div class="report-value" id="rWake">-</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-section-title">Battery Configuration</div>
+        <table class="report-table">
+            <tr><td>Battery Capacity</td><td id="rCapacity">-</td></tr>
+            <tr><td>DC-DC Efficiency</td><td id="rEfficiency">-</td></tr>
+        </table>
+    </div>
+
+    <div class="report-card">
+        <div class="report-section-title">Operating Schedule</div>
+        <table class="report-table">
+            <tr><td>Operating Window</td><td id="rRunHours">-</td></tr>
+            <tr><td>Events per Day</td><td id="rEvents">-</td></tr>
+            <tr><td>Wake Duration per Event</td><td id="rWakeDuration">-</td></tr>
+            <tr><td>Total Wake Duration</td><td id="rWakeHours">-</td></tr>
+            <tr><td>Total Sleep Duration</td><td id="rSleepHours">-</td></tr>
+            <tr><td>Powered-Off Duration</td><td id="rOffHours">-</td></tr>
+        </table>
+    </div>
+
+    <div class="report-card">
+        <div class="report-section-title">Current Consumption Profile</div>
+        <table class="report-table">
+            <tr><td>Active Current (LED OFF)</td><td id="rActiveCurrent">-</td></tr>
+            <tr><td>Sleep Current</td><td id="rSleepCurrent">-</td></tr>
+            <tr><td>LED ON Current</td><td id="rLedCurrent">-</td></tr>
+            <tr><td>LED Blink Interval</td><td id="rBlink">-</td></tr>
+            <tr><td>LED Duty Cycle</td><td id="rDuty">-</td></tr>
+        </table>
+    </div>
+
+    <div class="report-card">
+        <div class="report-section-title">Daily Consumption Breakdown</div>
+        <table class="report-table">
+            <tr><td>Wake-up Consumption</td><td id="rWakeConsumption">-</td></tr>
+            <tr><td>Sleep Consumption</td><td id="rSleepConsumption">-</td></tr>
+            <tr><td>Total Battery Consumption</td><td id="rTotalConsumption">-</td></tr>
+        </table>
+    </div>
+
+    <div class="report-note">
+        This report provides an approximate battery runtime based on the
+        configured current consumption, operating schedule and DC-DC
+        conversion efficiency. Actual runtime may vary due to battery
+        characteristics, temperature, ageing, regulator quiescent current
+        and variations in system load.
+
+        <br><br>
+        Powered-off duration is assumed to consume zero current.
+        Results are estimates and should be validated through actual
+        battery discharge testing.
+    </div>
+
+</div>
 
 </body>
 </html>
