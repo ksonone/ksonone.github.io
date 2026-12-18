@@ -8,50 +8,78 @@
 
 <style>
 :root {
-    --bg: #f4f6fa;
-    --card: #ffffff;
-    --text: #182230;
-    --muted: #687386;
-    --border: #e1e6ee;
-    --primary: #2563eb;
-    --green: #16a34a;
-    --green-bg: #effaf2;
-    --blue-bg: #eff6ff;
-    --input: #ffffff;
+    --bg: #090d14;
+    --header: #101722;
+    --card: #131c29;
+    --input: #0b111b;
+    --text: #e8edf5;
+    --muted: #9aa8ba;
+    --border: #293548;
+    --primary: #3b82f6;
+    --green: #22c55e;
+    --green-bg: #10271d;
+    --blue-bg: #12233b;
+    --warning-bg: #352513;
+    --warning-text: #fbbf24;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    padding: 24px;
+    padding: 145px 24px 85px;
     background: var(--bg);
     color: var(--text);
     font-family: Inter, Arial, sans-serif;
     line-height: 1.5;
 }
 
-.container {
-    max-width: 1050px;
-    margin: auto;
-}
+/* ================= HEADER ================= */
 
 .header {
-    margin-bottom: 24px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+
+    padding: 20px 15px 18px;
+
+    text-align: center;
+
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
 }
 
 .header h1 {
-    font-size: 28px;
-    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 750;
+    margin: 0 0 5px;
+    color: #ffffff;
 }
 
 .header p {
     color: var(--muted);
     margin: 0;
-    font-size: 14px;
+    font-size: 13px;
 }
+
+/* ================= MAIN CONTAINER ================= */
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* ================= CARDS ================= */
 
 .card {
     background: var(--card);
@@ -65,7 +93,10 @@ body {
     font-size: 17px;
     font-weight: 700;
     margin: 0 0 18px;
+    color: #f1f5f9;
 }
+
+/* ================= INPUTS ================= */
 
 .form-grid {
     display: grid;
@@ -86,6 +117,7 @@ label {
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 7px;
+    color: #d8e0eb;
 }
 
 input {
@@ -93,40 +125,26 @@ input {
     min-width: 0;
     height: 44px;
     padding: 10px 12px;
+
     border: 1px solid var(--border);
     border-radius: 8px;
+
     background: var(--input);
     color: var(--text);
+
     font-size: 15px;
     outline: none;
+
     transition: border-color .2s, box-shadow .2s;
 }
 
 input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px #2563eb18;
+    box-shadow: 0 0 0 3px #2563eb30;
 }
 
 input.invalid {
-    border-color: #dc2626;
-}
-
-.hint {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-.range-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-}
-
-.range-value {
-    color: var(--primary);
-    font-weight: 700;
+    border-color: #ef4444;
 }
 
 input[type="range"] {
@@ -136,8 +154,31 @@ input[type="range"] {
     cursor: pointer;
 }
 
+.hint {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* ================= LED SLIDER ================= */
+
+.range-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.range-value {
+    color: #60a5fa;
+    font-weight: 700;
+}
+
+/* ================= SCHEDULE ================= */
+
 .schedule {
-    background: #f7f9fc;
+    background: #0d1520;
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 16px;
     margin-top: 18px;
@@ -161,7 +202,7 @@ input[type="range"] {
     overflow: hidden;
     border-radius: 10px;
     margin-top: 14px;
-    background: #e5e7eb;
+    background: #293548;
 }
 
 .timeline div {
@@ -169,9 +210,9 @@ input[type="range"] {
     transition: width .2s;
 }
 
-.wake-bar { background: #16a34a; }
+.wake-bar { background: #22c55e; }
 .sleep-bar { background: #64748b; }
-.off-bar { background: #d1d5db; }
+.off-bar { background: #334155; }
 
 .legend {
     display: flex;
@@ -194,6 +235,8 @@ input[type="range"] {
     border-radius: 3px;
 }
 
+/* ================= RESULTS ================= */
+
 .results-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -201,6 +244,7 @@ input[type="range"] {
 }
 
 .metric {
+    background: #0d1520;
     border: 1px solid var(--border);
     padding: 17px;
     border-radius: 11px;
@@ -209,12 +253,12 @@ input[type="range"] {
 
 .metric.highlight {
     background: var(--green-bg);
-    border-color: #b8e5c3;
+    border-color: #166534;
 }
 
 .metric.primary {
     background: var(--blue-bg);
-    border-color: #bfdbfe;
+    border-color: #1e40af;
 }
 
 .metric-label {
@@ -240,11 +284,14 @@ input[type="range"] {
 }
 
 .blue {
-    color: var(--primary);
+    color: #60a5fa;
 }
+
+/* ================= BREAKDOWN ================= */
 
 .breakdown {
     margin-top: 17px;
+    background: #0d1520;
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 16px;
@@ -272,11 +319,13 @@ input[type="range"] {
     color: var(--muted);
 }
 
+/* ================= WARNING ================= */
+
 .warning {
     display: none;
-    background: #fff4e5;
-    border: 1px solid #f2cf92;
-    color: #92400e;
+    background: var(--warning-bg);
+    border: 1px solid #854d0e;
+    color: var(--warning-text);
     border-radius: 9px;
     padding: 12px;
     margin: 15px 0;
@@ -286,6 +335,8 @@ input[type="range"] {
 .warning.show {
     display: block;
 }
+
+/* ================= BUTTONS ================= */
 
 button {
     border: 0;
@@ -310,13 +361,15 @@ button:hover {
 }
 
 button.secondary {
-    background: #e9edf3;
-    color: #263449;
+    background: #293548;
+    color: #e2e8f0;
 }
 
 button.secondary:hover {
-    background: #dce3ed;
+    background: #3b4a60;
 }
+
+/* ================= NOTES ================= */
 
 .note {
     color: var(--muted);
@@ -324,20 +377,46 @@ button.secondary:hover {
     line-height: 1.7;
 }
 
+/* ================= FIXED FOOTER ================= */
+
 .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: var(--header);
+    border-top: 1px solid var(--border);
+
     text-align: center;
-    font-size: 11px;
+
+    padding: 14px 10px;
+
     color: var(--muted);
-    margin: 25px 0;
+    font-size: 12px;
+
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.3);
 }
 
+/* ================= RESPONSIVE ================= */
+
 @media(max-width: 650px) {
+
     body {
-        padding: 13px;
+        padding: 125px 13px 75px;
+    }
+
+    .header {
+        padding: 16px 10px;
     }
 
     .header h1 {
-        font-size: 23px;
+        font-size: 21px;
+    }
+
+    .header p {
+        font-size: 11px;
     }
 
     .card {
@@ -363,11 +442,16 @@ button.secondary:hover {
     }
 
     .metric-value {
-        font-size: 20px;
+        font-size: 19px;
     }
 
     .button-row button {
         flex: 1;
+    }
+
+    .footer {
+        padding: 12px 8px;
+        font-size: 11px;
     }
 }
 
@@ -375,436 +459,378 @@ button.secondary:hover {
     .results-grid {
         grid-template-columns: 1fr;
     }
+
+    .header h1 {
+        font-size: 19px;
+    }
+}
+
+/* ================= PRINT ================= */
+
+@media print {
+    body {
+        background: white;
+        color: black;
+        padding: 20px;
+    }
+
+    .header, .footer {
+        position: static;
+        background: white;
+        color: black;
+        box-shadow: none;
+    }
+
+    .header h1,
+    .header p {
+        color: black;
+    }
+
+    .button-row {
+        display: none;
+    }
+
+    .card, .metric, .breakdown, .schedule {
+        background: white;
+        color: black;
+        border-color: #ccc;
+        break-inside: avoid;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- FIXED HEADER -->
+
+<header class="header">
+    <h1>Battery Runtime Calculator</h1>
+    <p>
+        Calculate battery life for an event-driven,
+        low-power embedded system.
+    </p>
+</header>
+
 <div class="container">
 
-    <header class="header">
-        <h1>Battery Runtime Calculator</h1>
-        <p>
-            Calculate battery life for an event-driven,
-            low-power embedded system.
-        </p>
-    </header>
+<!-- BATTERY CONFIGURATION -->
 
-    <!-- BATTERY CONFIGURATION -->
+<section class="card">
 
-    <section class="card">
+<h2 class="section-title">1. Battery Configuration</h2>
 
-        <h2 class="section-title">1. Battery Configuration</h2>
+<div class="form-grid">
 
-        <div class="form-grid">
+<div class="field">
+<label for="capacity">Battery Capacity (mAh)</label>
+<input type="number" id="capacity" value="5000" min="1" step="any">
+<div class="hint">Rated battery capacity.</div>
+</div>
 
-            <div class="field">
-                <label for="capacity">Battery Capacity (mAh)</label>
-                <input type="number" id="capacity"
-                       value="5000" min="1" step="any">
-                <div class="hint">Rated battery capacity.</div>
-            </div>
-
-            <div class="field">
-                <label for="efficiency">DC-DC Conversion Efficiency (%)</label>
-                <input type="number" id="efficiency"
-                       value="100" min="0.1" max="100" step="any">
-                <div class="hint">
-                    Use 100% if all currents are measured at battery input.
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- DAILY OPERATING SCHEDULE -->
-
-    <section class="card">
-
-        <h2 class="section-title">2. Daily Operating Schedule</h2>
-
-        <div class="form-grid">
-
-            <div class="field">
-                <label for="runHours">
-                    System Operating Window (hours/day)
-                </label>
-                <input type="number" id="runHours"
-                       value="10" min="0.01" max="24" step="any">
-                <div class="hint">
-                    Time window during which events can occur.
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="events">
-                    Total Events During Operating Window
-                </label>
-                <input type="number" id="events"
-                       value="10" min="0" step="1">
-                <div class="hint">
-                    Number of wake-up events per day.
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="wakeDuration">
-                    Wake-up Duration Per Event (minutes)
-                </label>
-                <input type="number" id="wakeDuration"
-                       value="5" min="0" step="any">
-                <div class="hint">
-                    Duration for which the MCU remains awake per event.
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="sleepHours">
-                    Total Sleep Duration (hours/day)
-                </label>
-                <input type="number" id="sleepHours"
-                       value="23.17" min="0" max="24" step="any">
-                <div class="hint">
-                    Configure the total time spent in sleep mode.
-                </div>
-            </div>
-
-        </div>
-
-        <div class="schedule">
-
-            <strong style="font-size:14px">
-                Calculated Daily Schedule
-            </strong>
-
-            <div class="schedule-row">
-                <span>Total wake-up time</span>
-                <strong id="wakeTimeDisplay">0.83 hours</strong>
-            </div>
-
-            <div class="schedule-row">
-                <span>Sleep duration</span>
-                <strong id="sleepTimeDisplay">23.17 hours</strong>
-            </div>
-
-            <div class="schedule-row">
-                <span>Powered-off duration</span>
-                <strong id="offTimeDisplay">0 hours</strong>
-            </div>
-
-            <div class="timeline">
-                <div class="wake-bar" id="wakeBar"></div>
-                <div class="sleep-bar" id="sleepBar"></div>
-                <div class="off-bar" id="offBar"></div>
-            </div>
-
-            <div class="legend">
-                <span>
-                    <i class="dot wake-bar"></i> Wake-up
-                </span>
-                <span>
-                    <i class="dot sleep-bar"></i> Sleep
-                </span>
-                <span>
-                    <i class="dot off-bar"></i> Powered OFF
-                </span>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CURRENT CONFIGURATION -->
-
-    <section class="card">
-
-        <h2 class="section-title">3. Current Consumption</h2>
-
-        <div class="form-grid">
-
-            <div class="field">
-                <label for="activeCurrent">
-                    Base Active Current (mA)
-                </label>
-                <input type="number" id="activeCurrent"
-                       value="15" min="0" step="any">
-                <div class="hint">
-                    MCU + sensors current with LED OFF.
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="sleepCurrent">
-                    Sleep Current (mA)
-                </label>
-                <input type="number" id="sleepCurrent"
-                       value="0.008" min="0" step="any">
-                <div class="hint">
-                    Example: 8 µA = 0.008 mA.
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- LED CONFIGURATION -->
-
-    <section class="card">
-
-        <h2 class="section-title">4. LED Flashing Configuration</h2>
-
-        <div class="form-grid">
-
-            <div class="field">
-                <label for="ledCurrent">LED ON Current (mA)</label>
-                <input type="number" id="ledCurrent"
-                       value="100" min="0" step="any">
-                <div class="hint">
-                    Total current drawn by LEDs when ON.
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="blinkInterval">
-                    LED Blink Interval (milliseconds)
-                </label>
-                <input type="number" id="blinkInterval"
-                       value="500" min="0.01" step="any">
-                <div class="hint">
-                    Complete ON + OFF cycle duration.
-                </div>
-            </div>
-
-            <div class="field full">
-
-                <div class="range-row">
-                    <label for="dutyCycle">LED Duty Cycle</label>
-                    <strong class="range-value"
-                            id="dutyDisplay">50%</strong>
-                </div>
-
-                <input type="range" id="dutyCycle"
-                       min="0" max="100" step="1" value="50">
-
-                <div class="range-row hint">
-                    <span>0% - Always OFF</span>
-                    <span>100% - Always ON</span>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="schedule">
-
-            <strong style="font-size:14px">LED Timing</strong>
-
-            <div class="schedule-row">
-                <span>LED ON duration per cycle</span>
-                <strong id="ledOnTime">250 ms</strong>
-            </div>
-
-            <div class="schedule-row">
-                <span>LED OFF duration per cycle</span>
-                <strong id="ledOffTime">250 ms</strong>
-            </div>
-
-            <div class="schedule-row">
-                <span>Average LED current while awake</span>
-                <strong id="ledAverage">50 mA</strong>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- VALIDATION -->
-
-    <div class="warning" id="warning"></div>
-
-
-    <!-- RESULTS -->
-
-    <section class="card">
-
-        <h2 class="section-title">5. Battery Runtime Results</h2>
-
-        <div class="results-grid">
-
-            <div class="metric primary">
-                <div class="metric-label">
-                    Average Wake-up Current
-                </div>
-                <div class="metric-value blue" id="wakeCurrentResult">
-                    65 mA
-                </div>
-                <div class="metric-sub">
-                    MCU + average LED current
-                </div>
-            </div>
-
-            <div class="metric">
-                <div class="metric-label">
-                    Sleep Current
-                </div>
-                <div class="metric-value" id="sleepCurrentResult">
-                    0.008 mA
-                </div>
-                <div class="metric-sub" id="sleepMicroResult">
-                    8 µA
-                </div>
-            </div>
-
-            <div class="metric">
-                <div class="metric-label">
-                    Total Daily Consumption
-                </div>
-                <div class="metric-value" id="dailyConsumption">
-                    59.3 mAh
-                </div>
-                <div class="metric-sub">
-                    Battery capacity consumed per day
-                </div>
-            </div>
-
-            <div class="metric">
-                <div class="metric-label">
-                    Average Current (24 hours)
-                </div>
-                <div class="metric-value" id="averageCurrent">
-                    2.47 mA
-                </div>
-                <div class="metric-sub">
-                    Average battery current
-                </div>
-            </div>
-
-        </div>
-
-
-        <div class="breakdown">
-
-            <h3>Daily Energy Consumption Breakdown</h3>
-
-            <div class="breakdown-row">
-                <span>Wake-up time per day</span>
-                <strong id="wakeConsumption">0.83 h</strong>
-            </div>
-
-            <div class="breakdown-row">
-                <span>Wake-up consumption</span>
-                <strong id="wakeMah">54.17 mAh</strong>
-            </div>
-
-            <div class="breakdown-row">
-                <span>Sleep consumption</span>
-                <strong id="sleepMah">0.19 mAh</strong>
-            </div>
-
-            <div class="breakdown-row">
-                <span>Power conversion losses</span>
-                <strong id="conversionLoss">0 mAh</strong>
-            </div>
-
-            <div class="breakdown-row">
-                <strong>Total battery consumption / day</strong>
-                <strong id="totalMah">54.36 mAh</strong>
-            </div>
-
-        </div>
-
-
-        <div class="metric highlight" style="margin-top:16px">
-
-            <div class="metric-label">
-                Estimated Battery Runtime
-            </div>
-
-            <div class="metric-value green"
-                 id="runtimeDays">
-                92.0 Days
-            </div>
-
-            <div class="metric-sub" id="runtimeMonths">
-                3.02 Months
-            </div>
-
-            <div class="metric-sub" id="runtimeHours">
-                2208 total hours
-            </div>
-
-        </div>
-
-
-        <div class="button-row">
-            <button class="secondary" id="resetButton">
-                Reset Defaults
-            </button>
-
-            <button id="printButton">
-                Print Results
-            </button>
-        </div>
-
-    </section>
-
-
-    <!-- FORMULAS -->
-
-    <section class="card">
-
-        <h2 class="section-title">6. Calculation Method</h2>
-
-        <p class="note">
-            <strong>Wake-up duration per day:</strong><br>
-            Events × Wake-up duration / 60
-        </p>
-
-        <p class="note">
-            <strong>Average wake-up current:</strong><br>
-            Base active current + (LED ON current × Duty cycle / 100)
-        </p>
-
-        <p class="note">
-            <strong>Daily consumption:</strong><br>
-            [(Wake-up current × Wake-up hours) +
-            (Sleep current × Sleep hours)] /
-            Conversion efficiency
-        </p>
-
-        <p class="note">
-            <strong>Average current:</strong><br>
-            Daily battery consumption / 24
-        </p>
-
-        <p class="note">
-            <strong>Battery runtime:</strong><br>
-            Battery capacity / Daily battery consumption
-        </p>
-
-        <p class="note">
-            Assumptions: Events are distributed within the configured
-            operating window. Sleep current is consumed during the
-            configured sleep hours. Any remaining time is assumed to
-            be completely powered OFF. LED current is additional to
-            the base active current.
-        </p>
-
-    </section>
-
-
-    <footer class="footer">
-        Battery Runtime Calculator · Standalone HTML + JavaScript
-    </footer>
+<div class="field">
+<label for="efficiency">DC-DC Conversion Efficiency (%)</label>
+<input type="number" id="efficiency" value="100" min="0.1" max="100" step="any">
+<div class="hint">Use 100% if currents are measured at battery input.</div>
+</div>
 
 </div>
+</section>
+
+
+<!-- OPERATING SCHEDULE -->
+
+<section class="card">
+
+<h2 class="section-title">2. Daily Operating Schedule</h2>
+
+<div class="form-grid">
+
+<div class="field">
+<label for="runHours">System Operating Window (hours/day)</label>
+<input type="number" id="runHours" value="10" min="0.01" max="24" step="any">
+<div class="hint">Time window during which events can occur.</div>
+</div>
+
+<div class="field">
+<label for="events">Total Events During Operating Window</label>
+<input type="number" id="events" value="10" min="0" step="1">
+<div class="hint">Number of wake-up events per day.</div>
+</div>
+
+<div class="field">
+<label for="wakeDuration">Wake-up Duration Per Event (minutes)</label>
+<input type="number" id="wakeDuration" value="5" min="0" step="any">
+<div class="hint">Duration for which the MCU remains awake per event.</div>
+</div>
+
+<div class="field">
+<label for="sleepHours">Total Sleep Duration (hours/day)</label>
+<input type="number" id="sleepHours" value="23.17" min="0" max="24" step="any">
+<div class="hint">Configure the total time spent in sleep mode.</div>
+</div>
+
+</div>
+
+<div class="schedule">
+
+<strong style="font-size:14px">Calculated Daily Schedule</strong>
+
+<div class="schedule-row">
+<span>Total wake-up time</span>
+<strong id="wakeTimeDisplay">0.83 hours</strong>
+</div>
+
+<div class="schedule-row">
+<span>Sleep duration</span>
+<strong id="sleepTimeDisplay">23.17 hours</strong>
+</div>
+
+<div class="schedule-row">
+<span>Powered-off duration</span>
+<strong id="offTimeDisplay">0 hours</strong>
+</div>
+
+<div class="timeline">
+<div class="wake-bar" id="wakeBar"></div>
+<div class="sleep-bar" id="sleepBar"></div>
+<div class="off-bar" id="offBar"></div>
+</div>
+
+<div class="legend">
+<span><i class="dot wake-bar"></i> Wake-up</span>
+<span><i class="dot sleep-bar"></i> Sleep</span>
+<span><i class="dot off-bar"></i> Powered OFF</span>
+</div>
+
+</div>
+</section>
+
+
+<!-- CURRENT CONFIGURATION -->
+
+<section class="card">
+
+<h2 class="section-title">3. Current Consumption</h2>
+
+<div class="form-grid">
+
+<div class="field">
+<label for="activeCurrent">Base Active Current (mA)</label>
+<input type="number" id="activeCurrent" value="15" min="0" step="any">
+<div class="hint">MCU + sensors current with LED OFF.</div>
+</div>
+
+<div class="field">
+<label for="sleepCurrent">Sleep Current (mA)</label>
+<input type="number" id="sleepCurrent" value="0.008" min="0" step="any">
+<div class="hint">Example: 8 µA = 0.008 mA.</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- LED CONFIGURATION -->
+
+<section class="card">
+
+<h2 class="section-title">4. LED Flashing Configuration</h2>
+
+<div class="form-grid">
+
+<div class="field">
+<label for="ledCurrent">LED ON Current (mA)</label>
+<input type="number" id="ledCurrent" value="100" min="0" step="any">
+<div class="hint">Total current drawn by LEDs when ON.</div>
+</div>
+
+<div class="field">
+<label for="blinkInterval">LED Blink Interval (milliseconds)</label>
+<input type="number" id="blinkInterval" value="500" min="0.01" step="any">
+<div class="hint">Complete ON + OFF cycle duration.</div>
+</div>
+
+<div class="field full">
+
+<div class="range-row">
+<label for="dutyCycle">LED Duty Cycle</label>
+<strong class="range-value" id="dutyDisplay">50%</strong>
+</div>
+
+<input type="range" id="dutyCycle" min="0" max="100" step="1" value="50">
+
+<div class="range-row hint">
+<span>0% - Always OFF</span>
+<span>100% - Always ON</span>
+</div>
+
+</div>
+</div>
+
+<div class="schedule">
+
+<strong style="font-size:14px">LED Timing</strong>
+
+<div class="schedule-row">
+<span>LED ON duration per cycle</span>
+<strong id="ledOnTime">250 ms</strong>
+</div>
+
+<div class="schedule-row">
+<span>LED OFF duration per cycle</span>
+<strong id="ledOffTime">250 ms</strong>
+</div>
+
+<div class="schedule-row">
+<span>Average LED current while awake</span>
+<strong id="ledAverage">50 mA</strong>
+</div>
+
+</div>
+</section>
+
+
+<!-- VALIDATION -->
+
+<div class="warning" id="warning"></div>
+
+
+<!-- RESULTS -->
+
+<section class="card">
+
+<h2 class="section-title">5. Battery Runtime Results</h2>
+
+<div class="results-grid">
+
+<div class="metric primary">
+<div class="metric-label">Average Wake-up Current</div>
+<div class="metric-value blue" id="wakeCurrentResult">65 mA</div>
+<div class="metric-sub">MCU + average LED current</div>
+</div>
+
+<div class="metric">
+<div class="metric-label">Sleep Current</div>
+<div class="metric-value" id="sleepCurrentResult">0.008 mA</div>
+<div class="metric-sub" id="sleepMicroResult">8 µA</div>
+</div>
+
+<div class="metric">
+<div class="metric-label">Total Daily Consumption</div>
+<div class="metric-value" id="dailyConsumption">59.3 mAh</div>
+<div class="metric-sub">Battery capacity consumed per day</div>
+</div>
+
+<div class="metric">
+<div class="metric-label">Average Current (24 hours)</div>
+<div class="metric-value" id="averageCurrent">2.47 mA</div>
+<div class="metric-sub">Average battery current</div>
+</div>
+
+</div>
+
+<div class="breakdown">
+
+<h3>Daily Energy Consumption Breakdown</h3>
+
+<div class="breakdown-row">
+<span>Wake-up time per day</span>
+<strong id="wakeConsumption">0.83 h</strong>
+</div>
+
+<div class="breakdown-row">
+<span>Wake-up consumption</span>
+<strong id="wakeMah">54.17 mAh</strong>
+</div>
+
+<div class="breakdown-row">
+<span>Sleep consumption</span>
+<strong id="sleepMah">0.19 mAh</strong>
+</div>
+
+<div class="breakdown-row">
+<span>Power conversion losses</span>
+<strong id="conversionLoss">0 mAh</strong>
+</div>
+
+<div class="breakdown-row">
+<strong>Total battery consumption / day</strong>
+<strong id="totalMah">54.36 mAh</strong>
+</div>
+
+</div>
+
+<div class="metric highlight" style="margin-top:16px">
+
+<div class="metric-label">Estimated Battery Runtime</div>
+
+<div class="metric-value green" id="runtimeDays">92.0 Days</div>
+
+<div class="metric-sub" id="runtimeMonths">3.02 Months</div>
+
+<div class="metric-sub" id="runtimeHours">2208 total hours</div>
+
+</div>
+
+<div class="button-row">
+<button class="secondary" id="resetButton">Reset Defaults</button>
+<button id="printButton">Print Results</button>
+</div>
+
+</section>
+
+
+<!-- CALCULATION METHOD -->
+
+<section class="card">
+
+<h2 class="section-title">6. Calculation Method</h2>
+
+<p class="note">
+<strong>Wake-up duration per day:</strong><br>
+Events × Wake-up duration / 60
+</p>
+
+<p class="note">
+<strong>Average wake-up current:</strong><br>
+Base active current + (LED ON current × Duty cycle / 100)
+</p>
+
+<p class="note">
+<strong>Daily consumption:</strong><br>
+[(Wake-up current × Wake-up hours) +
+(Sleep current × Sleep hours)] / Conversion efficiency
+</p>
+
+<p class="note">
+<strong>Average current:</strong><br>
+Daily battery consumption / 24
+</p>
+
+<p class="note">
+<strong>Battery runtime:</strong><br>
+Battery capacity / Daily battery consumption
+</p>
+
+<p class="note">
+Assumptions: Events are distributed within the configured
+operating window. Sleep current is consumed during the
+configured sleep hours. Any remaining time is assumed to
+be completely powered OFF. LED current is additional to
+the base active current.
+</p>
+
+</section>
+
+</div>
+
+
+<!-- FIXED FOOTER -->
+
+<footer class="footer">
+Battery Runtime Calculator · Standalone HTML + JavaScript
+</footer>
 
 
 <script>
@@ -859,29 +885,22 @@ function calculate() {
     const blinkInterval = value("blinkInterval");
     const dutyCycle = value("dutyCycle");
 
-
-    // --------------------------------------
-    // INPUT VALIDATION
-    // --------------------------------------
-
-    const inputs = fields.map(id => ({
-        id,
-        element: $(id),
-        value: $(id).value.trim()
-    }));
+    // Input validation
 
     let invalid = false;
 
-    inputs.forEach(item => {
+    fields.forEach(id => {
 
-        const x = Number(item.value);
+        const element = $(id);
+        const raw = element.value.trim();
+        const x = Number(raw);
 
         const bad =
-            item.value === "" ||
+            raw === "" ||
             !Number.isFinite(x) ||
             x < 0;
 
-        item.element.classList.toggle("invalid", bad);
+        element.classList.toggle("invalid", bad);
 
         if (bad) invalid = true;
 
@@ -894,17 +913,16 @@ function calculate() {
         return;
     }
 
-    if (capacity <= 0 ||
+    if (
+        capacity <= 0 ||
         runHours <= 0 ||
         efficiency <= 0 ||
         efficiency > 100 ||
         runHours > 24 ||
         blinkInterval <= 0 ||
-        dutyCycle > 100) {
-
-        showWarning(
-            "Check battery capacity, operating hours, efficiency, blink interval and duty cycle."
-        );
+        dutyCycle > 100
+    ) {
+        showWarning("Please check battery capacity, operating hours, efficiency, blink interval and duty cycle.");
         return;
     }
 
@@ -913,34 +931,23 @@ function calculate() {
         return;
     }
 
-    // --------------------------------------
-    // WAKE-UP TIME
-    // --------------------------------------
+    // Wake-up time
 
     const wakeHours = events * wakeDuration / 60;
 
     if (wakeHours > runHours + 0.000001) {
-        showWarning(
-            "Total wake-up time exceeds the daily operating window. Reduce events or wake-up duration."
-        );
+        showWarning("Total wake-up time exceeds the operating window. Reduce events or wake-up duration.");
         return;
     }
 
-    // --------------------------------------
-    // DAILY SCHEDULE
-    // --------------------------------------
+    // Daily schedule
 
     if (wakeHours + sleepHours > 24 + 0.000001) {
-        showWarning(
-            "Wake-up time plus sleep time cannot exceed 24 hours."
-        );
+        showWarning("Wake-up time plus sleep time cannot exceed 24 hours.");
         return;
     }
 
-    const offHours = Math.max(
-        0,
-        24 - wakeHours - sleepHours
-    );
+    const offHours = Math.max(0, 24 - wakeHours - sleepHours);
 
     $("wakeTimeDisplay").textContent =
         format(wakeHours, 3) + " hours";
@@ -951,36 +958,21 @@ function calculate() {
     $("offTimeDisplay").textContent =
         format(offHours, 3) + " hours";
 
+    // Timeline
 
-    // --------------------------------------
-    // TIMELINE
-    // --------------------------------------
+    $("wakeBar").style.width = wakeHours / 24 * 100 + "%";
+    $("sleepBar").style.width = sleepHours / 24 * 100 + "%";
+    $("offBar").style.width = offHours / 24 * 100 + "%";
 
-    $("wakeBar").style.width =
-        (wakeHours / 24 * 100) + "%";
+    // LED calculation
 
-    $("sleepBar").style.width =
-        (sleepHours / 24 * 100) + "%";
-
-    $("offBar").style.width =
-        (offHours / 24 * 100) + "%";
-
-
-    // --------------------------------------
-    // LED CALCULATIONS
-    // --------------------------------------
-
-    const ledOnTime =
-        blinkInterval * dutyCycle / 100;
-
-    const ledOffTime =
-        blinkInterval - ledOnTime;
+    const ledOnTime = blinkInterval * dutyCycle / 100;
+    const ledOffTime = blinkInterval - ledOnTime;
 
     const ledAverageCurrent =
         ledCurrent * dutyCycle / 100;
 
-    $("dutyDisplay").textContent =
-        dutyCycle + "%";
+    $("dutyDisplay").textContent = dutyCycle + "%";
 
     $("ledOnTime").textContent =
         format(ledOnTime, 2) + " ms";
@@ -991,18 +983,12 @@ function calculate() {
     $("ledAverage").textContent =
         format(ledAverageCurrent, 4) + " mA";
 
-
-    // --------------------------------------
-    // WAKE-UP CURRENT
-    // --------------------------------------
+    // Wake-up current
 
     const wakeCurrent =
         activeCurrent + ledAverageCurrent;
 
-
-    // --------------------------------------
-    // DAILY CONSUMPTION
-    // --------------------------------------
+    // Daily consumption
 
     const wakeConsumption =
         wakeCurrent * wakeHours;
@@ -1019,34 +1005,23 @@ function calculate() {
     const conversionLoss =
         dailyBattery - dailyLoad;
 
-
-    // --------------------------------------
-    // AVERAGE CURRENT
-    // --------------------------------------
+    // Average current
 
     const averageCurrent =
         dailyBattery / 24;
 
-
-    // --------------------------------------
-    // BATTERY RUNTIME
-    // --------------------------------------
+    // Runtime
 
     const runtimeHours =
         dailyBattery > 0
         ? capacity / dailyBattery * 24
         : Infinity;
 
-    const runtimeDays =
-        runtimeHours / 24;
+    const runtimeDays = runtimeHours / 24;
 
-    const runtimeMonths =
-        runtimeDays / 30.4375;
+    const runtimeMonths = runtimeDays / 30.4375;
 
-
-    // --------------------------------------
-    // DISPLAY RESULTS
-    // --------------------------------------
+    // Display
 
     $("wakeCurrentResult").textContent =
         format(wakeCurrent, 4) + " mA";
@@ -1063,9 +1038,6 @@ function calculate() {
     $("averageCurrent").textContent =
         format(averageCurrent, 5) + " mA";
 
-
-    // Breakdown
-
     $("wakeConsumption").textContent =
         format(wakeHours, 3) + " hours";
 
@@ -1080,9 +1052,6 @@ function calculate() {
 
     $("totalMah").textContent =
         format(dailyBattery, 3) + " mAh";
-
-
-    // Runtime
 
     $("runtimeDays").textContent =
         Number.isFinite(runtimeDays)
@@ -1113,13 +1082,17 @@ function showWarning(message) {
     warning.textContent = message;
     warning.classList.add("show");
 
-    $("wakeCurrentResult").textContent = "--";
-    $("sleepCurrentResult").textContent = "--";
-    $("dailyConsumption").textContent = "--";
-    $("averageCurrent").textContent = "--";
-    $("runtimeDays").textContent = "--";
-    $("runtimeMonths").textContent = "--";
-    $("runtimeHours").textContent = "--";
+    [
+        "wakeCurrentResult",
+        "sleepCurrentResult",
+        "dailyConsumption",
+        "averageCurrent",
+        "runtimeDays",
+        "runtimeMonths",
+        "runtimeHours"
+    ].forEach(id => {
+        $(id).textContent = "--";
+    });
 
 }
 
@@ -1129,9 +1102,7 @@ function showWarning(message) {
 // ==========================================
 
 fields.forEach(id => {
-
     $(id).addEventListener("input", calculate);
-
 });
 
 
@@ -1168,7 +1139,7 @@ $("resetButton").addEventListener("click", () => {
 
 
 // ==========================================
-// PRINT RESULTS
+// PRINT
 // ==========================================
 
 $("printButton").addEventListener("click", () => {
