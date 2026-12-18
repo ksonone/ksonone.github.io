@@ -468,18 +468,37 @@ button.secondary:hover {
 /* ================= PRINT ================= */
 
 @media print {
+
     @page {
         size: A4;
         margin: 15mm;
     }
 
-    body {
-        background: #ffffff !important;
-        color: #111827 !important;
-        padding: 0 !important;
-        margin: 0 !important;
+    /* Hide everything by default */
+    body * {
+        visibility: hidden !important;
     }
 
+    /* Show only the report and its contents */
+    #printReport,
+    #printReport * {
+        visibility: visible !important;
+    }
+
+    /* Position report independently of webpage layout */
+    #printReport {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #111827 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Remove fixed webpage elements */
     .header,
     .footer,
     button,
@@ -487,82 +506,29 @@ button.secondary:hover {
         display: none !important;
     }
 
-    #printReport {
-        display: block !important;
-    }
-
+    /* Report styling */
     .report-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
         border: 1px solid #d1d5db;
         border-radius: 8px;
         padding: 14px;
         margin-bottom: 14px;
-        break-inside: avoid;
     }
 
     .report-title {
-        font-size: 24px;
-        font-weight: 700;
-        color: #111827;
-    }
-
-    .report-subtitle {
-        color: #6b7280;
-        font-size: 12px;
-    }
-
-    .report-section-title {
-        font-size: 14px;
-        font-weight: 700;
-        border-bottom: 1px solid #d1d5db;
-        padding-bottom: 6px;
-        margin-bottom: 10px;
-    }
-
-    .report-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        color: #111827 !important;
     }
 
     .report-metric {
         background: #f3f4f6 !important;
-        padding: 12px;
-        border-radius: 6px;
         color: #111827 !important;
-        -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-    }
-
-    .report-value {
-        font-size: 20px;
-        font-weight: 700;
-    }
-
-    .report-label {
-        font-size: 11px;
-        color: #4b5563;
-    }
-
-    .report-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
+        -webkit-print-color-adjust: exact;
     }
 
     .report-table td {
-        padding: 7px;
         border-bottom: 1px solid #e5e7eb;
-    }
-
-    .report-table td:last-child {
-        text-align: right;
-        font-weight: 600;
-    }
-
-    .report-note {
-        font-size: 10px;
-        color: #6b7280;
-        margin-top: 12px;
     }
 }
 </style>
