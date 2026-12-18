@@ -468,33 +468,101 @@ button.secondary:hover {
 /* ================= PRINT ================= */
 
 @media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
     body {
-        background: white;
-        color: black;
-        padding: 20px;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        margin: 0 !important;
     }
 
-    .header, .footer {
-        position: static;
-        background: white;
-        color: black;
-        box-shadow: none;
+    .header,
+    .footer,
+    button,
+    .no-print {
+        display: none !important;
     }
 
-    .header h1,
-    .header p {
-        color: black;
+    #printReport {
+        display: block !important;
     }
 
-    .button-row {
-        display: none;
-    }
-
-    .card, .metric, .breakdown, .schedule {
-        background: white;
-        color: black;
-        border-color: #ccc;
+    .report-card {
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 14px;
+        margin-bottom: 14px;
         break-inside: avoid;
+    }
+
+    .report-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .report-subtitle {
+        color: #6b7280;
+        font-size: 12px;
+    }
+
+    .report-section-title {
+        font-size: 14px;
+        font-weight: 700;
+        border-bottom: 1px solid #d1d5db;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+    }
+
+    .report-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .report-metric {
+        background: #f3f4f6 !important;
+        padding: 12px;
+        border-radius: 6px;
+        color: #111827 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .report-value {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .report-label {
+        font-size: 11px;
+        color: #4b5563;
+    }
+
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .report-table td {
+        padding: 7px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .report-table td:last-child {
+        text-align: right;
+        font-weight: 600;
+    }
+
+    .report-note {
+        font-size: 10px;
+        color: #6b7280;
+        margin-top: 12px;
     }
 }
 </style>
