@@ -1148,6 +1148,73 @@ function calculate() {
 
 
 // ==========================================
+// WARNING DISPLAY
+// ==========================================
+
+function showWarning(message) {
+
+    const warning = $("warning");
+
+    warning.textContent = message;
+    warning.classList.add("show");
+
+    [
+        "wakeCurrentResult",
+        "sleepCurrentResult",
+        "dailyConsumption",
+        "averageCurrent",
+        "runtimeDays",
+        "runtimeMonths",
+        "runtimeHours"
+    ].forEach(id => {
+        $(id).textContent = "--";
+    });
+
+}
+
+
+// ==========================================
+// LIVE INPUT UPDATE
+// ==========================================
+
+fields.forEach(id => {
+    $(id).addEventListener("input", calculate);
+});
+
+
+// ==========================================
+// RESET DEFAULT VALUES
+// ==========================================
+
+$("resetButton").addEventListener("click", () => {
+
+    const defaults = {
+        capacity: 5000,
+        efficiency: 100,
+
+        runHours: 10,
+        events: 10,
+        wakeDuration: 5,
+        sleepHours: 23.17,
+
+        activeCurrent: 15,
+        sleepCurrent: 0.008,
+
+        ledCurrent: 100,
+        blinkInterval: 500,
+        dutyCycle: 50
+    };
+
+    Object.entries(defaults).forEach(([id, val]) => {
+        $(id).value = val;
+    });
+
+    calculate();
+
+});
+
+
+// ==========================================
 // Print Report Function
 // ==========================================
 
@@ -1239,81 +1306,6 @@ function printBatteryReport() {
     window.print();
 }
 
-
-// ==========================================
-// WARNING DISPLAY
-// ==========================================
-
-function showWarning(message) {
-
-    const warning = $("warning");
-
-    warning.textContent = message;
-    warning.classList.add("show");
-
-    [
-        "wakeCurrentResult",
-        "sleepCurrentResult",
-        "dailyConsumption",
-        "averageCurrent",
-        "runtimeDays",
-        "runtimeMonths",
-        "runtimeHours"
-    ].forEach(id => {
-        $(id).textContent = "--";
-    });
-
-}
-
-
-// ==========================================
-// LIVE INPUT UPDATE
-// ==========================================
-
-fields.forEach(id => {
-    $(id).addEventListener("input", calculate);
-});
-
-
-// ==========================================
-// RESET DEFAULT VALUES
-// ==========================================
-
-$("resetButton").addEventListener("click", () => {
-
-    const defaults = {
-        capacity: 5000,
-        efficiency: 100,
-
-        runHours: 10,
-        events: 10,
-        wakeDuration: 5,
-        sleepHours: 23.17,
-
-        activeCurrent: 15,
-        sleepCurrent: 0.008,
-
-        ledCurrent: 100,
-        blinkInterval: 500,
-        dutyCycle: 50
-    };
-
-    Object.entries(defaults).forEach(([id, val]) => {
-        $(id).value = val;
-    });
-
-    calculate();
-
-});
-
-
-// ==========================================
-// PRINT
-// ==========================================
-
-$("printButton").addEventListener("click", () => {
-    window.print();
-});
 
 
 // ==========================================
